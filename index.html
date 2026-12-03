@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carmen VandeWettering</title>
+  <meta name="description" content="Personal homepage — browser games and projects." />
+  <style>
+    :root {
+      --bg: #070b16;
+      --surface: #0d1424;
+      --surface-hover: #131c33;
+      --text: #e5ecff;
+      --text-dim: #8b98b8;
+      --accent: #67e8f9;
+      --accent2: #fbbf24;
+      --accent3: #f472b6;
+      --border: #1c2740;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(1000px 500px at 50% -10%, #101b38 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 56px 24px;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 44px; }
+    header h1 {
+      font-size: 2.6rem;
+      margin: 0 0 10px;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #67e8f9, #fbbf24, #f472b6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header p { color: var(--text-dim); font-size: 1.05rem; margin: 0 auto; max-width: 520px; line-height: 1.5; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+    }
+    a.card:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .card .icon { font-size: 2rem; margin-bottom: 14px; }
+    .card h2 { margin: 0 0 8px; font-size: 1.2rem; }
+    .card p { margin: 0; color: var(--text-dim); font-size: 0.92rem; line-height: 1.5; }
+    .card .tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.72rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .foot {
+      margin-top: 48px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+    .foot a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Carmen VandeWettering</h1>
+      <p>Hi — I'm Carmen. I build small, colorful things for the web: browser games, little tools, and experiments. Here's what I'm working on.</p>
+    </header>
+
+    <div class="grid">
+      <a class="card" href="https://carmenvande.github.io/games/">
+        <div class="icon">🎮</div>
+        <h2>Games</h2>
+        <p>A tiny arcade of hand-built browser puzzles — Lumen Link, Prism, Word Garden, and Neon Flow. Click to play, right in your browser.</p>
+        <span class="tag">Play live</span>
+      </a>
+
+      <a class="card" href="https://github.com/carmenvande/video_pooper">
+        <div class="icon">🎬</div>
+        <h2>Video Pooper</h2>
+        <p>A video remixing tool. (An in-browser editor is in the works — for now, here's the repo.)</p>
+        <span class="tag">View repo</span>
+      </a>
+
+      <a class="card" href="https://github.com/carmenvande/programming-courses">
+        <div class="icon">📚</div>
+        <h2>Programming Courses</h2>
+        <p>My course assignments, consolidated into one place — Ruby, Rails, HTML/CSS, JavaScript, and Angular.</p>
+        <span class="tag">View repo</span>
+      </a>
+    </div>
+
+    <p class="foot">
+      <a href="https://github.com/carmenvande">github.com/carmenvande</a>
+      &middot; Built with plain HTML &amp; CSS
+    </p>
+  </div>
+</body>
+</html>

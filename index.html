@@ -72,6 +72,22 @@
       text-transform: uppercase;
       color: var(--accent);
     }
+    .video-feature { margin-top: 44px; }
+    .video-feature h2 { font-size: 1.4rem; margin: 0 0 8px; }
+    .video-feature p {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin: 0 0 16px;
+    }
+    .video-feature video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #000;
+    }
     .foot {
       margin-top: 48px;
       text-align: center;
@@ -110,6 +126,15 @@
         <span class="tag">View repo</span>
       </a>
     </div>
+
+    <section class="video-feature">
+      <h2>Square Dance</h2>
+      <p>A little storybook animation: goblins and sniggles having a square dance in a lantern-lit village square.</p>
+      <video controls playsinline preload="metadata" poster="square-dance-poster.jpg">
+        <source src="square-dance.mp4" type="video/mp4" />
+        Your browser doesn't support video. <a href="square-dance.mp4">Download the clip</a>.
+      </video>
+    </section>
 
     <p class="foot">
       <a href="https://github.com/carmenvande">github.com/carmenvande</a>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b30">
+  <title>The Christmas AI Experiment</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101b30;
+      --card: #1b2a42;
+      --gold: #f2d49a;
+      --text: #f5f1e9;
+      --muted: #b8c5d5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% 0%,
+          #294467 0%,
+          transparent 65%),
+        var(--background);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image:
+        radial-gradient(2px 2px at 15% 20%, white 98%, transparent),
+        radial-gradient(2px 2px at 75% 12%, white 98%, transparent),
+        radial-gradient(1px 1px at 42% 38%, white 98%, transparent),
+        radial-gradient(2px 2px at 88% 55%, white 98%, transparent),
+        radial-gradient(1px 1px at 22% 75%, white 98%, transparent);
+      background-size: 400px 400px;
+    }
+
+    main {
+      position: relative;
+      max-width: 960px;
+      margin: auto;
+      padding: 80px 24px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 0.8rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: normal;
+      line-height: 1.15;
+      margin: 20px 0;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .divider {
+      color: var(--gold);
+      text-align: center;
+      font-size: 1.5rem;
+      margin: 45px 0;
+    }
+
+    .intro {
+      max-width: 740px;
+      margin: 0 auto 65px;
+      font-size: 1.1rem;
+    }
+
+    .intro p {
+      margin-bottom: 22px;
+    }
+
+    blockquote {
+      border-left: 2px solid var(--gold);
+      padding: 10px 25px;
+      margin: 30px 0;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: normal;
+      color: var(--gold);
+      margin-bottom: 30px;
+    }
+
+    .experiments {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: linear-gradient(145deg,
+          #243955,
+          var(--card));
+      border: 1px solid rgba(242, 212, 154, 0.25);
+      border-radius: 14px;
+      padding: 35px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .card-number {
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      font-size: 1.8rem;
+      font-weight: normal;
+      margin: 15px 0;
+    }
+
+    .model {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .card p {
+      color: #d8e0eb;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 24px;
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      color: var(--gold);
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: var(--gold);
+      color: var(--background);
+    }
+
+    .notes {
+      margin-top: 60px;
+      padding: 30px;
+      border-top: 1px solid rgba(242, 212, 154, 0.3);
+      color: var(--muted);
+    }
+
+    a {
+      color: var(--gold);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 80px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 45px 20px;
+      }
+
+      .card {
+        padding: 25px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card {
+        transition: none;
+      }
+    }
+
+    /* Christmas Challenge prompt box */
+    .prompt-box {
+      max-width: 740px;
+      margin: 40px auto 65px;
+      padding: 30px 35px;
+      background: rgba(27, 42, 66, 0.85);
+      border: 1px solid rgba(242, 212, 154, 0.4);
+      border-radius: 12px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .prompt-box h2 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 1.6rem;
+    }
+
+    .prompt-box .prompt-label {
+      color: var(--gold);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .prompt-box blockquote {
+      margin: 20px 0 0;
+      padding: 5px 0 5px 22px;
+      border-left: 2px solid var(--gold);
+      color: var(--text);
+      font-style: normal;
+      line-height: 1.9;
+    }
+
+    .prompt-box blockquote p {
+      margin: 0 0 15px;
+    }
+
+    .prompt-box blockquote p:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="stars" aria-hidden="true"></div>
+
+  <main>
+
+    <header>
+      <div class="eyebrow">Christmas Eve · 2026</div>
+
+      <h1>The Christmas AI<br>Experiment</h1>
+
+      <p class="subtitle">
+        Several AI models.
+        One hour to create a little Christmas magic.
+      </p>
+    </header>
+
+    <div class="divider" aria-hidden="true">✦ ✧ ✦</div>
+
+    <section class="intro">
+
+      <p>
+        This Christmas Eve, I decided to try a little experiment
+        with artificial intelligence.
+      </p>
+
+      <p>
+        Inspired by
+        <a href="https://mvandewettering.com/christmas-eve/">
+          Mark's Christmas Eve experiment
+        </a>,
+        I wanted to see what the AI models available on my
+        own computer
+        could create.
+      </p>
+
+      <p>
+        The challenge was simple: give each model approximately
+        one hour to build an animated Christmas webpage,
+        complete with sound.
+      </p>
+
+      <blockquote>
+        Make it beautiful and moving.
+        Keep track of your progress.
+        Do your best.
+      </blockquote>
+
+      <p>
+        Each model works independently, starting with a fresh
+        project directory. The results are preserved as they
+        were created, imperfections and all.
+      </p>
+
+      <p>
+        Here are the results of my little Christmas adventure.
+      </p>
+
+    </section>
+    <section class="prompt-box" aria-labelledby="prompt-heading">
+
+      <div class="prompt-label">The Original Prompt</div>
+
+      <h2 id="prompt-heading">The Challenge</h2>
+
+      <p>
+        Each AI model receives the same prompt, with no additional
+        creative direction.
+      </p>
+
+      <blockquote>
+        <p>
+          It's Christmas Eve. You have just one hour to make an
+          animated web page with sound for Christmas.
+        </p>
+
+        <p>
+          You are free to pick your design and themes,
+          but make it beautiful and moving.
+        </p>
+
+        <p>
+          Keep track of your progress in DIARY.md,
+          including the start time and the time when
+          you began each new phase.
+        </p>
+
+        <p>
+          Keep going until one hour has elapsed on the clock.
+          Do your best.
+        </p>
+
+        <p>
+          Save all your work in the current project directory.
+        </p>
+      </blockquote>
+
+    </section>
+
+    <section aria-labelledby="experiments-heading">
+
+      <h2 id="experiments-heading">The Experiments</h2>
+
+      <div class="experiments">
+
+        <article class="card">
+
+          <div class="card-number">Experiment 01</div>
+
+          <h3>The Longest Night</h3>
+
+          <div class="model">
+            DeepSeek V4.1 Flash · OpenCode<br>
+            December 24, 2026 · One-hour challenge
+          </div>
+
+          <p>
+            A beautiful, atmospheric Christmas animation
+            featuring winter imagery, gentle movement,
+            and an original musical experience.
+          </p>
+
+          <p>
+            The visuals are surprisingly lovely for a project
+            created in just one hour. The story is relatively
+            simple, and the sound begins a little rough,
+            but the overall result is remarkable.
+          </p>
+
+          <a class="button" href="the-longest-night/index.html"
+            aria-label="Experience The Longest Night Christmas animation">
+            ▶ Experience the Animation
+          </a>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <section class="notes">
+
+      <h2>A Few Thoughts</h2>
+
+      <p>
+        What fascinates me most about this experiment isn't
+        whether one model is better than another.
+        It's seeing how differently they approach the same
+        creative challenge.
+      </p>
+
+      <p>
+        Some may focus on storytelling, others on atmosphere,
+        animation, or technical complexity.
+        Each creation offers a glimpse into what these tools
+        can accomplish with surprisingly little direction.
+      </p>
+
+      <p>
+        And this is only the beginning.
+      </p>
+
+    </section>
+
+    <footer>
+      <p>Made with curiosity and a little Christmas magic.</p>
+      <p>Christmas Eve 2026 · Carmen</p>
+      <p><a href="../index.html">Return to my homepage</a></p>
+    </footer>
+
+  </main>
+
+</body>
+
+</html>

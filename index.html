@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Carmen VandeWettering</title>
-  <script data-goatcounter="https://carmenvande.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://carmenvande.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <meta name="description" content="Personal homepage — browser games and projects." />
   <style>
     :root {
@@ -19,7 +19,11 @@
       --accent3: #f472b6;
       --border: #1c2740;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -29,8 +33,17 @@
       -webkit-font-smoothing: antialiased;
       padding: 56px 24px;
     }
-    .wrap { max-width: 860px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 44px; }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
     header h1 {
       font-size: 2.6rem;
       margin: 0 0 10px;
@@ -40,12 +53,21 @@
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    header p { color: var(--text-dim); font-size: 1.05rem; margin: 0 auto; max-width: 520px; line-height: 1.5; }
+
+    header p {
+      color: var(--text-dim);
+      font-size: 1.05rem;
+      margin: 0 auto;
+      max-width: 520px;
+      line-height: 1.5;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 18px;
     }
+
     a.card {
       display: block;
       text-decoration: none;
@@ -56,14 +78,30 @@
       padding: 24px;
       transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
     }
+
     a.card:hover {
       background: var(--surface-hover);
       border-color: var(--accent);
       transform: translateY(-3px);
     }
-    .card .icon { font-size: 2rem; margin-bottom: 14px; }
-    .card h2 { margin: 0 0 8px; font-size: 1.2rem; }
-    .card p { margin: 0; color: var(--text-dim); font-size: 0.92rem; line-height: 1.5; }
+
+    .card .icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text-dim);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
     .card .tag {
       display: inline-block;
       margin-top: 12px;
@@ -72,27 +110,35 @@
       text-transform: uppercase;
       color: var(--accent);
     }
+
     .foot {
       margin-top: 48px;
       text-align: center;
       color: var(--text-dim);
       font-size: 0.85rem;
     }
-    .foot a { color: var(--accent); text-decoration: none; }
+
+    .foot a {
+      color: var(--accent);
+      text-decoration: none;
+    }
   </style>
 </head>
+
 <body>
   <div class="wrap">
     <header>
       <h1>Carmen VandeWettering</h1>
-      <p>Hi! I'm Carmen. I build small, self-contained things for the web: puzzle games, little tools, and experiments — all built in plain HTML, CSS, and JavaScript. Here's what I'm working on.</p>
+      <p>Hi! I'm Carmen. I build small, self-contained things for the web: puzzle games, little tools, and experiments —
+        all built in plain HTML, CSS, and JavaScript. Here's what I'm working on.</p>
     </header>
 
     <div class="grid">
       <a class="card" href="https://carmenvande.github.io/games/">
         <div class="icon">🎮</div>
         <h2>Games</h2>
-        <p>A tiny arcade of browser puzzles — Lumen Link, Prism, Word Garden, and Neon Flow. Click to play, right in your browser.</p>
+        <p>A tiny arcade of browser puzzles — Lumen Link, Prism, Word Garden, and Neon Flow. Click to play, right in
+          your browser.</p>
         <span class="tag">Play live</span>
       </a>
 
@@ -116,6 +162,20 @@
         <p>My course assignments, consolidated into one place — Ruby, Rails, HTML/CSS, JavaScript, and Angular.</p>
         <span class="tag">View repo</span>
       </a>
+
+      <a class="card" href="christmas-challenge/index.html">
+        <div class="icon">🎄</div>
+        <h2>The Christmas AI Experiment</h2>
+        <p>
+          Four AI models. One Christmas Eve. One creative challenge.
+          See what happened when each model was given an hour to create
+          an animated Christmas webpage with sound.
+          Some results were magical. Others... not so much!
+        </p>
+        <span class="tag">Explore the Experiment</span>
+      </a>
+
+
     </div>
 
     <p class="foot">
@@ -124,4 +184,5 @@
     </p>
   </div>
 </body>
+
 </html>

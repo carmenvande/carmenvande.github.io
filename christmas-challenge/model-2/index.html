@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Merry Christmas — Snow &amp; Song</title>
+<meta name="description" content="A little Christmas page of drifting snow, twinkling lights and a music-box carol." />
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>" />
+</head>
+<body>
+
+<!-- ─────────────  intro gate (starts the audio)  ───────────── -->
+<div id="intro" class="intro">
+  <div class="intro-card">
+    <div class="intro-flake">❄</div>
+    <p class="intro-kicker">christmas eve</p>
+    <h1 class="intro-title">Merry Christmas</h1>
+    <p class="intro-sub">a night of snow, song &amp; a little sparkle</p>
+    <button id="enterBtn" class="enter-btn" type="button">✨ Enter the night</button>
+    <p class="intro-hint">best with sound on 🎧</p>
+    <noscript><p class="intro-hint">this page needs JavaScript for its snow and song</p></noscript>
+  </div>
+</div>
+
+<!-- ─────────────  sky  ───────────── -->
+<div class="sky" id="sky">
+  <div class="aurora aurora-a"></div>
+  <div class="aurora aurora-b"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"><span class="moon-glow"></span></div>
+  <div class="shooting-star" id="shootingStar" aria-hidden="true"></div>
+</div>
+
+<!-- ─────────────  hills (parallax)  ───────────── -->
+<svg class="hills" id="hills" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+  <path class="hill hill-far"  d="M0,250 C160,190 300,240 430,215 C560,190 660,140 800,175 C940,210 1050,255 1180,225 C1300,198 1380,230 1440,215 L1440,420 L0,420 Z"/>
+  <path class="hill hill-near" d="M0,320 C140,285 250,330 400,312 C560,293 640,250 800,275 C960,300 1080,340 1230,318 C1330,303 1390,325 1440,315 L1440,420 L0,420 Z"/>
+  <path class="hill hill-snow" d="M0,378 C180,360 340,392 520,378 C700,364 860,392 1040,378 C1200,366 1330,388 1440,376 L1440,420 L0,420 Z"/>
+</svg>
+
+<!-- ─────────────  snow canvas  ───────────── -->
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- ─────────────  stage  ───────────── -->
+<main class="stage">
+
+  <header class="title-block">
+    <p class="eyebrow">december twenty&#8209;fourth</p>
+    <h1 class="title" id="title" aria-label="Merry Christmas">Merry Christmas</h1>
+    <p class="subtitle">May your night be quiet, your cocoa be warm, and your lights refuse to go out.</p>
+    <div class="stats">
+      <span class="stat"><b id="flakesStat">❄ 0 flakes</b> in the air</span>
+      <span class="stat"><b id="bellsStat">🔔 0 bells rung</b></span>
+    </div>
+  </header>
+
+  <div class="tree-zone">
+    <div class="tree-wrap" id="treeWrap">
+      <svg id="tree" viewBox="0 0 400 480" role="img" aria-label="A decorated Christmas tree">
+        <defs>
+          <linearGradient id="gTier" x1="0" y1="0" x2="0.35" y2="1">
+            <stop offset="0"   stop-color="#25a86c"/>
+            <stop offset="0.55" stop-color="#0f7a4e"/>
+            <stop offset="1"   stop-color="#073d28"/>
+          </linearGradient>
+          <linearGradient id="gTrunk" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5a3520"/>
+            <stop offset="0.5" stop-color="#8a5730"/>
+            <stop offset="1" stop-color="#4a2a18"/>
+          </linearGradient>
+          <radialGradient id="gSnow" cx="0.5" cy="0.35" r="0.75">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="1" stop-color="#cfe0f5"/>
+          </radialGradient>
+          <radialGradient id="gStarHalo">
+            <stop offset="0"    stop-color="#fff2c0" stop-opacity=".9"/>
+            <stop offset="0.42" stop-color="#ffd76a" stop-opacity=".38"/>
+            <stop offset="1"    stop-color="#ffd76a" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="gBulbGlow">
+            <stop offset="0"   stop-color="currentColor" stop-opacity=".9"/>
+            <stop offset="0.45" stop-color="currentColor" stop-opacity=".35"/>
+            <stop offset="1"   stop-color="currentColor" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="starGlow" x="-120%" y="-120%" width="340%" height="340%">
+            <feGaussianBlur stdDeviation="6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <g id="treeGroup">
+          <ellipse class="snow-base" cx="200" cy="452" rx="126" ry="17" fill="url(#gSnow)"/>
+          <rect class="trunk" x="184" y="376" width="32" height="60" rx="7" fill="url(#gTrunk)"/>
+
+          <!-- tiers drawn back-to-front: widest first -->
+          <path class="tier" d="M200,236 L114,378 Q200,416 286,378 Z"/>
+          <path class="tier" d="M200,138 L132,268 Q200,302 268,268 Z"/>
+          <path class="tier" d="M200,60  L146,170 Q200,198 254,170 Z"/>
+
+          <!-- garlands (bulbs are sampled along these in JS) -->
+          <path class="garland" id="g1" d="M152,166 Q200,194 248,166"/>
+          <path class="garland" id="g2" d="M138,264 Q200,298 262,264"/>
+          <path class="garland" id="g3" d="M122,374 Q200,412 278,374"/>
+
+          <g id="bulbs"></g>
+          <g id="ornaments"></g>
+
+          <g class="star" id="star">
+            <circle class="star-halo" cx="200" cy="44" r="46" fill="url(#gStarHalo)"/>
+            <path class="star-body" d="M200,14 L209,36 L233,37 L214,51 L220,74 L200,61 L180,74 L186,51 L167,37 L191,36 Z"/>
+            <g class="star-rays">
+              <path d="M200,-4 L203,10 L200,14 L197,10 Z"/>
+              <path d="M256,44 L242,47 L238,44 L242,41 Z"/>
+              <path d="M144,44 L158,41 L162,44 L158,47 Z"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <div class="gifts" id="gifts">
+        <div class="gift g1"><i class="lid"></i><i class="ribbon-v"></i><i class="ribbon-h"></i></div>
+        <div class="gift g2"><i class="lid"></i><i class="ribbon-v"></i><i class="ribbon-h"></i></div>
+        <div class="gift g3"><i class="lid"></i><i class="ribbon-v"></i><i class="ribbon-h"></i></div>
+        <div class="gift g4"><i class="lid"></i><i class="ribbon-v"></i><i class="ribbon-h"></i></div>
+        <div class="gift g5"><i class="lid"></i><i class="ribbon-v"></i><i class="ribbon-h"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lyrics" id="lyrics" aria-live="polite"></div>
+
+  <div class="controls" id="controls">
+    <button class="ctl" id="musicBtn" type="button" aria-pressed="true"><span class="ico">🎵</span> Music</button>
+    <button class="ctl" id="snowBtn" type="button">❄️ Snow: <b id="snowLevel">gentle</b></button>
+    <button class="ctl" id="sparkBtn" type="button">✨ Sparkle</button>
+    <p class="hint"><span>click anywhere · click the tree to ring it</span></p>
+  </div>
+</main>
+
+<div id="sparkles" class="sparkles" aria-hidden="true"></div>
+
+<script src="audio.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

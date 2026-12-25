@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Christmas Moment</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Audio control overlay -->
+  <div class="controls" aria-label="Controls">
+    <button id="soundBtn" class="ctrl-btn" aria-pressed="false" title="Toggle music">
+      <span class="icon">&#9835;</span>
+      <span class="label">Music</span>
+    </button>
+    <button id="snowBtn" class="ctrl-btn" aria-pressed="true" title="Toggle snow">
+      <span class="icon">&#10052;</span>
+      <span class="label">Snow</span>
+    </button>
+  </div>
+
+  <!-- Night sky background -->
+  <div class="sky"></div>
+
+  <!-- Falling stars -->
+  <div class="stars"></div>
+
+  <!-- Main scene -->
+  <main class="scene">
+    <div class="hill"></div>
+
+    <!-- Christmas tree -->
+    <div class="tree">
+      <div class="tree-tier tier-1"></div>
+      <div class="tree-tier tier-2"></div>
+      <div class="tree-tier tier-3"></div>
+      <div class="trunk"></div>
+      <div class="star-top"></div>
+      <div class="lights"></div>
+    </div>
+
+    <!-- Presents -->
+    <div class="presents">
+      <div class="gift gift-1"></div>
+      <div class="gift gift-2"></div>
+      <div class="gift gift-3"></div>
+    </div>
+
+    <!-- Greeting -->
+    <div class="greeting">
+      <h1>Merry Christmas</h1>
+      <p class="sub">Wishing you peace, love, and joy this season</p>
+    </div>
+
+    <!-- Snow canvas -->
+    <canvas id="snowCanvas"></canvas>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+/* A Christmas Moment — styles */
+
+:root {
+  --sky-start: #0f172a;
+  --sky-end: #1e293b;
+  --hill: #0b253f;
+  --tree: #064e3b;
+  --tree-light: #16a34a;
+  --snow: #ffffff;
+  --gold: #fbbf24;
+  --red: #dc2626;
+  --green: #16a34a;
+  --accent: #c026d3;
+  --text: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--sky-start);
+  color: var(--text);
+  font-family: "Georgia", "Times New Roman", serif;
+  touch-action: none;
+}
+
+/* Controls */
+.controls {
+  position: fixed;
+  top: 1.2rem;
+  left: 1.2rem;
+  z-index: 50;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.ctrl-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.18s, background 0.18s, box-shadow 0.18s;
+}
+
+.ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.ctrl-btn:active {
+  transform: scale(0.95);
+}
+
+.ctrl-btn .icon {
+  font-size: 1.15rem;
+}
+
+.ctrl-btn .label {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+.ctrl-btn[aria-pressed="true"] {
+  background: var(--red);
+  box-shadow: 0 0 14px var(--red);
+}
+
+.ctrl-btn[aria-pressed="false"] .label {
+  opacity: 0.55;
+}
+
+/* Sky gradient */
+.sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--sky-start), var(--sky-end));
+  z-index: 0;
+}
+
+/* Stars (background) */
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0;
+  animation: twinkle var(--dur) var(--delay) infinite alternate;
+}
+@keyframes twinkle {
+  0% { opacity: 0; transform: scale(0.6); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Hill */
+.hill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 34%;
+  background: linear-gradient(to bottom, #073b4c 0%, #0b253f 55%, #081c2b 100%);
+  z-index: 5;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Scene layout */
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 8vh;
+}
+
+/* Tree */
+.tree {
+  position: relative;
+  z-index: 6;
+  width: 260px;
+  height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: float 5s ease-in-out infinite;
+}
+
+.tree-tier {
+  position: relative;
+  width: 0;
+  height: 0;
+  border-left: 45px solid transparent;
+  border-right: 45px solid transparent;
+  border-bottom: 110px solid var(--tree);
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35));
+}
+.tier-2 { border-left-width: 60px; border-right-width: 60px; border-bottom-width: 125px; margin-top: -22px; }
+.tier-3 { border-left-width: 75px; border-right-width: 75px; border-bottom-width: 140px; margin-top: -28px; }
+
+.tree-tier::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  border-radius: 2px;
+  opacity: 0.9;
+}
+
+.trunk {
+  position: relative;
+  width: 42px;
+  height: 52px;
+  background: #5d4037;
+  border-radius: 4px 4px 0 0;
+  margin-top: -6px;
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,0.25);
+}
+
+.star-top {
+  position: absolute;
+  top: -26px;
+  width: 26px;
+  height: 26px;
+  background: var(--gold);
+  clip-path: polygon(
+    50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%
+  );
+  z-index: 2;
+  filter: drop-shadow(0 0 10px var(--gold));
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.light {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: blink 1.6s infinite alternate;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.12); opacity: 0.85; }
+}
+
+@keyframes blink {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Presents */
+.presents {
+  position: absolute;
+  bottom: 14vh;
+  z-index: 7;
+  display: flex;
+  gap: 22px;
+  opacity: 0;
+  animation: fadeInUp 1.4s 1.6s forwards;
+}
+
+.gift {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  animation: wiggle 3s ease-in-out infinite;
+}
+.gift-1 { background: var(--red); animation-delay: 0s; }
+.gift-2 { background: var(--green); animation-delay: 0.5s; }
+.gift-3 { background: var(--accent); animation-delay: 1s; }
+.gift::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: #fff;
+  transform: translateY(-50%);
+  border-radius: 2px;
+}
+.gift::after {
+  content: "";
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 24px;
+  background: #fff;
+  border-radius: 2px 2px 0 0;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Greeting */
+.greeting {
+  position: relative;
+  z-index: 8;
+  text-align: center;
+  margin-top: 10vh;
+  opacity: 0;
+  animation: fadeInUp 1.6s 2.2s forwards;
+  pointer-events: none;
+}
+
+.greeting h1 {
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow:
+    0 0 18px rgba(251,191,36,0.7),
+    0 0 35px rgba(220,38,38,0.45),
+    0 4px 0 rgba(0,0,0,0.35);
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+.greeting .sub {
+  margin-top: 0.75rem;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: #e2e8f0;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  opacity: 0;
+  animation: fadeIn 1.5s 3.2s forwards;
+}
+
+@keyframes glow {
+  0% { text-shadow: 0 0 18px rgba(251,191,36,0.7), 0 0 35px rgba(220,38,38,0.45), 0 4px 0 rgba(0,0,0,0.35); }
+  100% { text-shadow: 0 0 30px rgba(251,191,36,1), 0 0 55px rgba(220,38,38,0.7), 0 4px 0 rgba(0,0,0,0.35); }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Snow canvas */
+#snowCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Snow disabled state */
+.snow-off #snowCanvas {
+  display: none;
+}
+
+/* Responsive tweaks */
+@media (max-width: 480px) {
+  .tree { width: 200px; height: 280px; }
+  .tree-tier { border-left-width: 34px; border-right-width: 34px; border-bottom-width: 85px; }
+  .tier-2 { border-left-width: 46px; border-right-width: 46px; border-bottom-width: 98px; margin-top: -17px; }
+  .tier-3 { border-left-width: 58px; border-right-width: 58px; border-bottom-width: 110px; margin-top: -22px; }
+  .trunk { width: 32px; height: 40px; }
+  .star-top { top: -20px; width: 20px; height: 20px; }
+  .presents { bottom: 10vh; gap: 14px; }
+  .gift { width: 44px; height: 44px; }
+}

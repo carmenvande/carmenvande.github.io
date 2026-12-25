@@ -5,6 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b30">
+  <meta name="description"
+    content="Four AI models, one Christmas Eve, and a creative challenge to build animated Christmas webpages with sound.">
   <title>The Christmas AI Experiment</title>
 
   <style>
@@ -24,9 +26,7 @@
     body {
       margin: 0;
       background:
-        radial-gradient(ellipse at 50% 0%,
-          #294467 0%,
-          transparent 65%),
+        radial-gradient(ellipse at 50% 0%, #294467 0%, transparent 65%),
         var(--background);
       color: var(--text);
       font-family: Georgia, "Times New Roman", serif;
@@ -121,9 +121,7 @@
     }
 
     .card {
-      background: linear-gradient(145deg,
-          #243955,
-          var(--card));
+      background: linear-gradient(145deg, #243955, var(--card));
       border: 1px solid rgba(242, 212, 154, 0.25);
       border-radius: 14px;
       padding: 35px;
@@ -182,6 +180,21 @@
       color: var(--muted);
     }
 
+    .experiment-note {
+      max-width: 740px;
+      margin: 40px auto 0;
+      padding: 20px 25px;
+      background: rgba(27, 42, 66, 0.6);
+      border-left: 2px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .experiment-note p {
+      margin: 0;
+    }
+
     a {
       color: var(--gold);
     }
@@ -193,23 +206,8 @@
       font-size: 0.9rem;
     }
 
-    @media (max-width: 600px) {
-      main {
-        padding: 45px 20px;
-      }
-
-      .card {
-        padding: 25px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .card {
-        transition: none;
-      }
-    }
-
     /* Christmas Challenge prompt box */
+
     .prompt-box {
       max-width: 740px;
       margin: 40px auto 65px;
@@ -249,6 +247,30 @@
     .prompt-box blockquote p:last-child {
       margin-bottom: 0;
     }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 45px 20px;
+      }
+
+      .card {
+        padding: 25px;
+      }
+
+      .prompt-box {
+        padding: 25px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card {
+        transition: none;
+      }
+
+      .card:hover {
+        transform: none;
+      }
+    }
   </style>
 </head>
 
@@ -271,27 +293,39 @@
 
     <div class="divider" aria-hidden="true">✦ ✧ ✦</div>
 
+    <!-- INTRODUCTION -->
+
     <section class="intro">
 
       <p>
-        This Christmas Eve, I decided to try a little experiment
-        with artificial intelligence.
-      </p>
-
-      <p>
-        Inspired by
+        This Christmas Eve, inspired by
         <a href="https://mvandewettering.com/christmas-eve/">
-          Mark's Christmas Eve experiment
+          Mark's own AI experiment
         </a>,
-        I wanted to see what the AI models available on my
-        own computer
-        could create.
+        I decided to try something a little different.
       </p>
 
       <p>
-        The challenge was simple: give each model approximately
-        one hour to build an animated Christmas webpage,
-        complete with sound.
+        What would happen if I gave several different AI models
+        the exact same creative challenge, one hour to complete it,
+        and absolutely no guidance about what to make?
+      </p>
+
+      <p>
+        Would they tell stories? Create beautiful animations?
+        Compose music? Or produce something completely unexpected?
+      </p>
+
+      <p>
+        Armed with curiosity and OpenCode, I decided to find out.
+      </p>
+
+
+      <p>
+        Each model received the same instructions and its own
+        empty project directory. I let them work independently,
+        without correcting their mistakes or influencing their
+        creative decisions.
       </p>
 
       <blockquote>
@@ -301,16 +335,21 @@
       </blockquote>
 
       <p>
-        Each model works independently, starting with a fresh
-        project directory. The results are preserved as they
-        were created, imperfections and all.
+        The one-hour limit was part of the challenge, not a
+        guarantee that every model would use the entire time.
+        Some finished early, while others struggled to complete
+        the assignment.
       </p>
 
       <p>
-        Here are the results of my little Christmas adventure.
+        What follows is the result, successes, surprises,
+        and a few wonderfully puzzling failures included.
       </p>
 
     </section>
+
+    <!-- ORIGINAL PROMPT -->
+
     <section class="prompt-box" aria-labelledby="prompt-heading">
 
       <div class="prompt-label">The Original Prompt</div>
@@ -318,7 +357,7 @@
       <h2 id="prompt-heading">The Challenge</h2>
 
       <p>
-        Each AI model receives the same prompt, with no additional
+        Each AI model received the same prompt, with no additional
         creative direction.
       </p>
 
@@ -351,11 +390,15 @@
 
     </section>
 
+    <!-- EXPERIMENTS -->
+
     <section aria-labelledby="experiments-heading">
 
       <h2 id="experiments-heading">The Experiments</h2>
 
       <div class="experiments">
+
+        <!-- EXPERIMENT 01 -->
 
         <article class="card">
 
@@ -388,37 +431,184 @@
 
         </article>
 
+        <!-- EXPERIMENT 02 -->
+
+        <article class="card">
+
+          <div class="card-number">Experiment 02</div>
+
+          <h3>Snow &amp; Song</h3>
+
+          <div class="model">
+            MiMo V2.6 Flash · OpenCode<br>
+            December 24, 2026 · One-hour challenge
+          </div>
+
+          <p>
+            MiMo approached the Christmas challenge with
+            Snow &amp; Song, combining animated winter scenery
+            with a musical atmosphere.
+          </p>
+
+          <p>
+            Its interpretation offers another perspective
+            on the same creative assignment, demonstrating
+            how different AI models can take identical
+            instructions in different directions.
+          </p>
+
+          <a class="button" href="model-2/index.html" aria-label="Experience Snow and Song Christmas animation">
+            ▶ Experience the Animation
+          </a>
+
+        </article>
+
+        <!-- EXPERIMENT 03 -->
+
+        <article class="card">
+
+          <div class="card-number">Experiment 03</div>
+
+          <h3>A Christmas Moment</h3>
+
+          <div class="model">
+            Nemotron 3.5 Super VL · OpenCode<br>
+            December 24, 2026 · Finished early
+          </div>
+
+          <p>
+            Nemotron created A Christmas Moment,
+            a Christmas-themed animated experience
+            featuring working visuals and sound.
+          </p>
+
+          <p>
+            What made this experiment particularly interesting
+            was its timing. Nemotron declared the project
+            finished well before the allotted hour had elapsed.
+            Both the animation and audio worked, but the model
+            apparently decided its work was done!
+          </p>
+
+          <a class="button" href="model-3/index.html" aria-label="Experience A Christmas Moment animation">
+            ▶ Experience the Animation
+          </a>
+
+        </article>
+
+        <!-- EXPERIMENT 04 -->
+
+        <article class="card">
+
+          <div class="card-number">Experiment 04</div>
+
+          <h3>Merry Christmas Eve</h3>
+
+          <div class="model">
+            Flint 1.1 · OpenCode<br>
+            December 24, 2026 · One-hour challenge
+          </div>
+
+          <p>
+            Flint 1.1 enthusiastically tackled the Christmas
+            challenge and produced a completed webpage.
+          </p>
+
+          <p>
+            Unfortunately, the finished creation left me
+            scratching my head. While the project was
+            completed, the overall experience didn't
+            quite come together.
+          </p>
+
+          <p>
+            But that's part of the fun! This experiment
+            wasn't about getting four perfect Christmas
+            animations. It was about discovering what happens
+            when different AI models are given creative freedom.
+          </p>
+
+          <a class="button" href="model-4/index.html" aria-label="Experience Flint's Merry Christmas Eve animation">
+            ▶ Experience the Animation
+          </a>
+
+        </article>
+
       </div>
+
+      <!-- GLM NOTE -->
+
+      <aside class="experiment-note">
+        <p>
+          <strong>A note about GLM 5.3:</strong>
+          I originally intended to include GLM as the fourth
+          contestant. Unfortunately, two attempts ended in
+          provider errors before the model could produce a
+          working project. I substituted Flint 1.1 instead.
+          Sometimes the experiment begins with discovering
+          which tools are available, and which ones actually
+          cooperate!
+        </p>
+      </aside>
 
     </section>
 
-    <section class="notes">
+    <!-- REFLECTIONS -->
 
-      <h2>A Few Thoughts</h2>
+    <section class="notes" aria-labelledby="thoughts-heading">
+
+      <h2 id="thoughts-heading">A Few Thoughts</h2>
 
       <p>
         What fascinates me most about this experiment isn't
-        whether one model is better than another.
-        It's seeing how differently they approach the same
-        creative challenge.
+        necessarily which AI model performed best. It's how
+        differently they interpreted exactly the same instructions.
       </p>
 
       <p>
-        Some may focus on storytelling, others on atmosphere,
-        animation, or technical complexity.
-        Each creation offers a glimpse into what these tools
-        can accomplish with surprisingly little direction.
+        Some creations were surprisingly beautiful.
+        Others were technically successful but creatively
+        confusing. And some models seemed perfectly happy
+        to declare themselves finished long before their
+        allotted hour had passed!
       </p>
 
       <p>
-        And this is only the beginning.
+        I also learned that asking an AI to create something
+        is only part of the adventure. Evaluating what it
+        produces requires a human perspective.
+        Does it work? Does it make sense? Does it evoke a feeling?
+      </p>
+
+      <p>
+        Those are questions that can't always be answered
+        by checking whether the code runs.
+      </p>
+
+      <p>
+        I'm still learning about these tools, and that's part
+        of what makes experimenting with them so enjoyable.
+      </p>
+
+      <p>
+        <strong>
+          Four models, one Christmas Eve, and four very
+          different interpretations of a little holiday magic.
+        </strong>
+      </p>
+
+      <p>
+        I suspect this won't be my last experiment.
       </p>
 
     </section>
 
+    <!-- FOOTER -->
+
     <footer>
       <p>Made with curiosity and a little Christmas magic.</p>
-      <p>Christmas Eve 2026 · Carmen</p>
+      <p>Christmas Eve 2026</p>
+      <p><em>Best wishes, Mark &amp; Carmen.</em></p>
       <p><a href="../index.html">Return to my homepage</a></p>
     </footer>
 
